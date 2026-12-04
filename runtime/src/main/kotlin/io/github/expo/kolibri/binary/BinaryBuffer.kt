@@ -2,8 +2,12 @@ package io.github.expo.kolibri.binary
 
 import io.github.expo.kolibri.CalledFromNative
 import io.github.expo.kolibri.Kolibri
+import io.github.expo.kolibri.binary.BinaryBuffer.Companion.FOUND_NON_ASCII
+import io.github.expo.kolibri.binary.BinaryBuffer.Companion.NO_ROOM
+import io.github.expo.kolibri.binary.BinaryBuffer.Companion.WROTE_ASCII
 import io.github.expo.kolibri.isAscii
 import java.nio.BufferOverflowException
+import java.nio.BufferUnderflowException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
@@ -80,8 +84,33 @@ value class BinaryBuffer private constructor(private val buffer: ByteBuffer) {
       } else {
         buffer.put(value.toByteArray(Charsets.ISO_8859_1))
       }
+    } else if (LITTLE_ENDIAN && size < SHORT_UTF16_WRITE_UNITS) {
+      putShortUtf16(value, size)
     } else {
       putUtf16(value, size)
+    }
+  }
+
+  private fun putShortUtf16(value: String, size: Int) {
+    if (buffer.remaining() < Int.SIZE_BYTES + size * Char.SIZE_BYTES) {
+      throw BufferOverflowException()
+    }
+
+    buffer.putInt(-size)
+    var i = 0
+    while (i + 4 <= size) {
+      buffer.putLong(
+        value[i].code.toLong() or
+          (value[i + 1].code.toLong() shl 16) or
+          (value[i + 2].code.toLong() shl 32) or
+          (value[i + 3].code.toLong() shl 48),
+      )
+      i += 4
+    }
+
+    while (i < size) {
+      buffer.putChar(value[i])
+      i++
     }
   }
 
@@ -130,7 +159,7 @@ value class BinaryBuffer private constructor(private val buffer: ByteBuffer) {
       return NO_ROOM
     }
 
-    var index = start + Int.SIZE_BYTES
+    buffer.putInt(size)
     var i = 0
     if (LITTLE_ENDIAN) {
       while (i + Long.SIZE_BYTES <= size) {
@@ -143,10 +172,10 @@ value class BinaryBuffer private constructor(private val buffer: ByteBuffer) {
         val c6 = value[i + 6].code
         val c7 = value[i + 7].code
         if ((c0 or c1 or c2 or c3 or c4 or c5 or c6 or c7) >= 0x80) {
+          buffer.position(start)
           return FOUND_NON_ASCII
         }
         buffer.putLong(
-          index,
           c0.toLong() or
             (c1.toLong() shl 8) or
             (c2.toLong() shl 16) or
@@ -157,21 +186,17 @@ value class BinaryBuffer private constructor(private val buffer: ByteBuffer) {
             (c7.toLong() shl 56),
         )
         i += Long.SIZE_BYTES
-        index += Long.SIZE_BYTES
       }
     }
     while (i < size) {
       val c = value[i].code
       if (c >= 0x80) {
+        buffer.position(start)
         return FOUND_NON_ASCII
       }
-      buffer.put(index, c.toByte())
+      buffer.put(c.toByte())
       i++
-      index++
     }
-
-    buffer.putInt(start, size)
-    buffer.position(index)
     return WROTE_ASCII
   }
 
@@ -187,32 +212,90 @@ value class BinaryBuffer private constructor(private val buffer: ByteBuffer) {
 
   fun getString(): String {
     val prefix = buffer.getInt()
-    val isAscii = prefix >= 0
-
-    return if (isAscii) {
-      if (prefix <= MAX_RETAINED_STRING_UNITS) {
-        val bytes = stringScratch.get().bytes(prefix)
-        buffer.get(bytes, 0, prefix)
-        String(bytes, 0, prefix, Charsets.ISO_8859_1)
+    if (prefix >= 0) {
+      return if (LITTLE_ENDIAN && prefix < SHORT_STRING_UNITS) {
+        getShortAscii(prefix)
       } else {
-        val bytes = ByteArray(prefix)
-        buffer.get(bytes)
-        String(bytes, Charsets.ISO_8859_1)
+        getLongAscii(prefix)
       }
-    } else {
-      val size = -prefix
-      val value = if (size <= MAX_RETAINED_STRING_UNITS) {
-        val chars = stringScratch.get().chars(size)
-        buffer.asCharBuffer().get(chars, 0, size)
-        String(chars, 0, size)
-      } else {
-        val chars = CharArray(size)
-        buffer.asCharBuffer().get(chars)
-        String(chars)
-      }
-      position += size * Char.SIZE_BYTES
-      value
     }
+
+    val size = -prefix
+    if (LITTLE_ENDIAN && size < SHORT_STRING_UNITS) {
+      return getShortUtf16(size)
+    }
+
+    val value = if (size <= MAX_RETAINED_STRING_UNITS) {
+      val chars = stringScratch.get().chars(size)
+      buffer.asCharBuffer().get(chars, 0, size)
+      String(chars, 0, size)
+    } else {
+      val chars = CharArray(size)
+      buffer.asCharBuffer().get(chars)
+      String(chars)
+    }
+    position += size * Char.SIZE_BYTES
+    return value
+  }
+
+  /**
+   * A short ASCII string, eight bytes at a time with `getLong`, which ART compiles to a load,
+   * widened into the `CharArray` the string is built from.
+   */
+  private fun getShortAscii(length: Int): String {
+    if (buffer.remaining() < length) {
+      throw BufferUnderflowException()
+    }
+    val chars = CharArray(length)
+    var i = 0
+    while (i + Long.SIZE_BYTES <= length) {
+      val word = buffer.getLong()
+      chars[i] = (word and 0xFF).toInt().toChar()
+      chars[i + 1] = ((word ushr 8) and 0xFF).toInt().toChar()
+      chars[i + 2] = ((word ushr 16) and 0xFF).toInt().toChar()
+      chars[i + 3] = ((word ushr 24) and 0xFF).toInt().toChar()
+      chars[i + 4] = ((word ushr 32) and 0xFF).toInt().toChar()
+      chars[i + 5] = ((word ushr 40) and 0xFF).toInt().toChar()
+      chars[i + 6] = ((word ushr 48) and 0xFF).toInt().toChar()
+      chars[i + 7] = (word ushr 56).toInt().toChar()
+      i += Long.SIZE_BYTES
+    }
+    while (i < length) {
+      chars[i++] = (buffer.get().toInt() and 0xFF).toChar()
+    }
+    return String(chars)
+  }
+
+  /**
+   * A long ASCII string: one bulk copy, and the `String(ascii, hibyte = 0, ...)` constructor, which
+   * builds the Latin-1 string from the bytes in one step on both ART and HotSpot.
+   */
+  @Suppress("DEPRECATION", "PLATFORM_CLASS_MAPPED_TO_KOTLIN")
+  private fun getLongAscii(length: Int): String {
+    val bytes = ByteArray(length)
+    buffer.get(bytes)
+    return java.lang.String(bytes, 0, 0, length) as String
+  }
+
+  /** A short UTF-16 string, four units at a time; see [getShortAscii]. */
+  private fun getShortUtf16(units: Int): String {
+    if (buffer.remaining() < units * Char.SIZE_BYTES) {
+      throw BufferUnderflowException()
+    }
+    val chars = CharArray(units)
+    var i = 0
+    while (i + 4 <= units) {
+      val word = buffer.getLong()
+      chars[i] = (word and 0xFFFF).toInt().toChar()
+      chars[i + 1] = ((word ushr 16) and 0xFFFF).toInt().toChar()
+      chars[i + 2] = ((word ushr 32) and 0xFFFF).toInt().toChar()
+      chars[i + 3] = (word ushr 48).toInt().toChar()
+      i += 4
+    }
+    while (i < units) {
+      chars[i++] = buffer.getChar()
+    }
+    return String(chars)
   }
 
   /**
@@ -293,23 +376,47 @@ value class BinaryBuffer private constructor(private val buffer: ByteBuffer) {
   fun getByteArray(): ByteArray = getBytes(getInt())
 
   fun putDoubles(values: DoubleArray) = apply {
-    buffer.asDoubleBuffer().put(values)
-    position += values.size * Double.SIZE_BYTES
+    if (values.size < SHORT_PRIMITIVE_ARRAY) {
+      for (value in values) {
+        buffer.putDouble(value)
+      }
+    } else {
+      buffer.asDoubleBuffer().put(values)
+      position += values.size * Double.SIZE_BYTES
+    }
   }
 
   fun putInts(values: IntArray) = apply {
-    buffer.asIntBuffer().put(values)
-    position += values.size * Int.SIZE_BYTES
+    if (values.size < SHORT_PRIMITIVE_ARRAY) {
+      for (value in values) {
+        buffer.putInt(value)
+      }
+    } else {
+      buffer.asIntBuffer().put(values)
+      position += values.size * Int.SIZE_BYTES
+    }
   }
 
   fun putLongs(values: LongArray) = apply {
-    buffer.asLongBuffer().put(values)
-    position += values.size * Long.SIZE_BYTES
+    if (values.size < SHORT_PRIMITIVE_ARRAY) {
+      for (value in values) {
+        buffer.putLong(value)
+      }
+    } else {
+      buffer.asLongBuffer().put(values)
+      position += values.size * Long.SIZE_BYTES
+    }
   }
 
   fun putFloats(values: FloatArray) = apply {
-    buffer.asFloatBuffer().put(values)
-    position += values.size * Float.SIZE_BYTES
+    if (values.size < SHORT_PRIMITIVE_ARRAY) {
+      for (value in values) {
+        buffer.putFloat(value)
+      }
+    } else {
+      buffer.asFloatBuffer().put(values)
+      position += values.size * Float.SIZE_BYTES
+    }
   }
 
   fun putBytes(values: ByteArray) = apply {
@@ -317,27 +424,55 @@ value class BinaryBuffer private constructor(private val buffer: ByteBuffer) {
   }
 
   fun getDoubles(count: Int): DoubleArray =
-    DoubleArray(count).also {
-      buffer.asDoubleBuffer().get(it)
-      position += count * Double.SIZE_BYTES
+    if (count < SHORT_PRIMITIVE_ARRAY) {
+      if (buffer.remaining() < count * Double.SIZE_BYTES) {
+        throw BufferUnderflowException()
+      }
+      DoubleArray(count) { buffer.getDouble() }
+    } else {
+      DoubleArray(count).also {
+        buffer.asDoubleBuffer().get(it)
+        position += count * Double.SIZE_BYTES
+      }
     }
 
   fun getInts(count: Int): IntArray =
-    IntArray(count).also {
-      buffer.asIntBuffer().get(it)
-      position += count * Int.SIZE_BYTES
+    if (count < SHORT_PRIMITIVE_ARRAY) {
+      if (buffer.remaining() < count * Int.SIZE_BYTES) {
+        throw BufferUnderflowException()
+      }
+      IntArray(count) { buffer.getInt() }
+    } else {
+      IntArray(count).also {
+        buffer.asIntBuffer().get(it)
+        position += count * Int.SIZE_BYTES
+      }
     }
 
   fun getLongs(count: Int): LongArray =
-    LongArray(count).also {
-      buffer.asLongBuffer().get(it)
-      position += count * Long.SIZE_BYTES
+    if (count < SHORT_PRIMITIVE_ARRAY) {
+      if (buffer.remaining() < count * Long.SIZE_BYTES) {
+        throw BufferUnderflowException()
+      }
+      LongArray(count) { buffer.getLong() }
+    } else {
+      LongArray(count).also {
+        buffer.asLongBuffer().get(it)
+        position += count * Long.SIZE_BYTES
+      }
     }
 
   fun getFloats(count: Int): FloatArray =
-    FloatArray(count).also {
-      buffer.asFloatBuffer().get(it)
-      position += count * Float.SIZE_BYTES
+    if (count < SHORT_PRIMITIVE_ARRAY) {
+      if (buffer.remaining() < count * Float.SIZE_BYTES) {
+        throw BufferUnderflowException()
+      }
+      FloatArray(count) { buffer.getFloat() }
+    } else {
+      FloatArray(count).also {
+        buffer.asFloatBuffer().get(it)
+        position += count * Float.SIZE_BYTES
+      }
     }
 
   fun getBytes(count: Int): ByteArray =
@@ -412,6 +547,23 @@ value class BinaryBuffer private constructor(private val buffer: ByteBuffer) {
      * that eight packed characters land in string order.
      */
     private val LITTLE_ENDIAN = ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN
+
+    /**
+     * Strings shorter than this many units are read eight bytes at a time; longer ones in one bulk
+     * copy. Where the two meet on ART.
+     */
+    private const val SHORT_STRING_UNITS = 128
+
+    /**
+     * Strings with a non-ASCII character shorter than this are written four units at a time.
+     */
+    private const val SHORT_UTF16_WRITE_UNITS = 96
+
+    /**
+     * Primitive arrays shorter than this are read and written element by element: the typed view a
+     * bulk copy allocates, and its JNI copy on ART, cost more than ~32 single accesses.
+     */
+    private const val SHORT_PRIMITIVE_ARRAY = 32
 
     /** What [tryPutAscii] found. */
     private const val WROTE_ASCII = 0
