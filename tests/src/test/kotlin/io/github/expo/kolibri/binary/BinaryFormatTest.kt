@@ -253,6 +253,106 @@ class BinaryFormatTest {
     assertFailsWith<java.nio.BufferUnderflowException> { cut.getString() }
   }
 
+  /** The format [BinaryBuffer.putString] writes, built from single puts: the reference for both arms. */
+  private fun referenceString(value: String): ByteArray = bytesOf {
+    if (value.all { it.code < 0x80 }) {
+      putInt(value.length)
+      for (c in value) putTag(c.code)
+    } else {
+      putInt(-value.length)
+      for (c in value) {
+        putTag(c.code and 0xFF)
+        putTag(c.code ushr 8)
+      }
+    }
+  }
+
+  private val stringSamples: List<String> =
+    ((0..300) + listOf(1023, 1024, 4095, 4096, 4097, 9000)).flatMap { length ->
+      listOf(
+        String(CharArray(length) { (' '.code + (it * 7) % 95).toChar() }),
+        String(CharArray(length) { if (it == length / 2) 'ż' else (0x20 + (it * 131) % 0xD000).toChar() }),
+      )
+    } + listOf(
+      "\uD83D\uDE00", "a\uD83D\uDE00b", "\uD83D\uDE00".repeat(70), "\uD800", "x\uDFFFy", "\uDC00\uD800",
+      "\u0000", "a\u0000b\u0000", "\u0000".repeat(130), "café", "\u00FF\u0080", "\uFFFF\uFFFE",
+    )
+
+  @Test
+  fun `strings of every length around the word-at-a-time and bulk paths keep the format`() {
+    for (value in stringSamples) {
+      if (value.isEmpty() && value !== stringSamples.first()) continue
+      assertContentEquals(referenceString(value), bytesOf { putString(value) }, "a ${value.length}-unit string")
+      for (offset in 0..3) {
+        val raw = BinaryBuffer.allocate(64 * 1024)
+        repeat(offset) { raw.putTag(0x5A) }
+        raw.putString(value)
+        raw.putInt(0x12345678)
+        raw.position = offset
+        assertEquals(value, raw.getString(), "a ${value.length}-unit string at offset $offset")
+        assertEquals(0x12345678, raw.getInt(), "position after a ${value.length}-unit string")
+      }
+    }
+  }
+
+  @Test
+  fun `a string cut short underflows and one that does not fit overflows before moving`() {
+    for (value in listOf("abcdefghij", "żółćżółć", "x".repeat(200))) {
+      val full = bytesOf { putString(value) }
+      val cut = BinaryBuffer.allocate(full.size - 1)
+      cut.putBytes(full.copyOf(full.size - 1))
+      cut.position = 0
+      assertFailsWith<java.nio.BufferUnderflowException>("reading a cut ${value.length}-unit string") { cut.getString() }
+
+      val tiny = BinaryBuffer.allocate(full.size - 1)
+      assertFailsWith<java.nio.BufferOverflowException>("writing a ${value.length}-unit string") { tiny.putString(value) }
+    }
+    val tiny = BinaryBuffer.allocate(8)
+    assertFailsWith<java.nio.BufferOverflowException> { tiny.putString("żżż") }
+    assertEquals(0, tiny.position, "a short UTF-16 string that does not fit writes nothing")
+  }
+
+  @Test
+  fun `primitive arrays of every length around the bulk threshold keep the format`() {
+    for (count in 0..70) {
+      val doubles = DoubleArray(count) {
+        when (it % 5) {
+          0 -> Double.NaN
+          1 -> -0.0
+          2 -> Double.MAX_VALUE
+          3 -> Double.MIN_VALUE
+          else -> it * -1.25
+        }
+      }
+      val ints = IntArray(count) { if (it % 2 == 0) Int.MIN_VALUE + it else Int.MAX_VALUE - it }
+      val longs = LongArray(count) { if (it % 2 == 0) Long.MIN_VALUE + it else (1L shl 53) + 1 + it }
+      val floats = FloatArray(count) { if (it % 3 == 0) Float.NaN else if (it % 3 == 1) -0.0f else it / 3f }
+
+      // The reference: one value at a time.
+      val reference = bytesOf {
+        doubles.forEach { putDouble(it) }
+        ints.forEach { putInt(it) }
+        longs.forEach { putLong(it) }
+        floats.forEach { putFloat(it) }
+      }
+      assertContentEquals(reference, bytesOf { putDoubles(doubles).putInts(ints).putLongs(longs).putFloats(floats) }, "$count of each")
+
+      val raw = BinaryBuffer.allocate(64 * 1024)
+      raw.putTag(1)
+      raw.putBytes(reference)
+      raw.putInt(0x12345678)
+      raw.position = 1
+      assertContentEquals(doubles.map { it.toRawBits() }, raw.getDoubles(count).map { it.toRawBits() })
+      assertContentEquals(ints, raw.getInts(count))
+      assertContentEquals(longs, raw.getLongs(count))
+      assertContentEquals(floats.map { it.toRawBits() }, raw.getFloats(count).map { it.toRawBits() })
+      assertEquals(0x12345678, raw.getInt(), "position after $count of each")
+    }
+    val short = BinaryBuffer.allocate(8 * 3)
+    short.position = 0
+    assertFailsWith<java.nio.BufferUnderflowException> { short.getDoubles(4) }
+  }
+
   private fun bytesOf(write: BinaryBuffer.() -> Unit): ByteArray {
     val out = BinaryBuffer.allocate(64 * 1024)
     out.write()
