@@ -176,7 +176,7 @@ FILE fqName:io.github.expo.kolibri fileName:/nativePointer.kt
   FUN name:box visibility:public modality:FINAL returnType:kotlin.String
     BLOCK_BODY
       VAR name:cls type:java.lang.Class<io.github.expo.kolibri.Handle> [val]
-        CALL 'public final fun <get-java> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-java>>): java.lang.Class<T of kotlin.jvm.<get-java>> declared in kotlin.jvm' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=GET_PROPERTY
+        CALL 'public final fun <get-javaObjectType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaObjectType>>): java.lang.Class<T of kotlin.jvm.<get-javaObjectType>> declared in kotlin.jvm' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=GET_PROPERTY
           TYPE_ARG T: io.github.expo.kolibri.Handle
           ARG <this>: CLASS_REFERENCE 'CLASS CLASS name:Handle modality:FINAL visibility:public superTypes:[io.github.expo.kolibri.NativeBase]' type=kotlin.reflect.KClass<io.github.expo.kolibri.Handle>
       VAR name:stub type:java.lang.reflect.Method [val]
@@ -243,7 +243,7 @@ FILE fqName:io.github.expo.kolibri fileName:/nativePointer.kt
           then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
             CONST String type=kotlin.String value="Fail: add(Long, Int) has wrong return type"
       VAR name:overloaded type:java.lang.Class<io.github.expo.kolibri.Overloaded> [val]
-        CALL 'public final fun <get-java> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-java>>): java.lang.Class<T of kotlin.jvm.<get-java>> declared in kotlin.jvm' type=java.lang.Class<io.github.expo.kolibri.Overloaded> origin=GET_PROPERTY
+        CALL 'public final fun <get-javaObjectType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaObjectType>>): java.lang.Class<T of kotlin.jvm.<get-javaObjectType>> declared in kotlin.jvm' type=java.lang.Class<io.github.expo.kolibri.Overloaded> origin=GET_PROPERTY
           TYPE_ARG T: io.github.expo.kolibri.Overloaded
           ARG <this>: CLASS_REFERENCE 'CLASS CLASS name:Overloaded modality:FINAL visibility:public superTypes:[io.github.expo.kolibri.NativeBase]' type=kotlin.reflect.KClass<io.github.expo.kolibri.Overloaded>
       VAR name:long type:java.lang.Class<kotlin.Long>? [val]

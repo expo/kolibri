@@ -136,10 +136,10 @@ kotlin {
     // in rather than chase the replacements before they are settled.
     optIn.add("org.jetbrains.kotlin.DeprecatedForRemovalCompilerApi")
     optIn.add("org.jetbrains.kotlin.fir.declarations.DirectDeclarationsAccess")
-    // From 2.2.20 the FIR checker and diagnostics APIs are declared with context parameters, which
-    // the compiler only lets us implement/call once the feature is enabled — experimental until it
+    // The FIR checker and diagnostics APIs are declared with context parameters, which the
+    // compiler only lets us implement/call once the feature is enabled — experimental until it
     // became part of the language in 2.4, where the flag is redundant (and warns).
-    if (kotlinVersion >= KotlinVersion(2, 2, 20) && kotlinVersion < KotlinVersion(2, 4, 0)) {
+    if (kotlinVersion < KotlinVersion(2, 4, 0)) {
       freeCompilerArgs.add("-Xcontext-parameters")
     }
   }
