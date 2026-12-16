@@ -25,9 +25,12 @@ class Overloaded(pointer: Long) : NativeBase(pointer) {
 
 // Every `getDeclaredMethod` result gets an explicit `!!`. Kotlin 2.2.20 started to wrap implicit
 // platform-type dereferences in an `IMPLICIT_NOTNULL` cast, so without it the IR dump differs
-// between Kotlin releases and this file would need a separate copy per release.
+// between Kotlin releases and this file would need a separate copy per release. For the same reason
+// classes are looked up with `javaObjectType` rather than `java`: Kotlin 2.5.0 changed how the
+// signature of `KClass<T>.java` is rendered in the dump (`T & Any`), while `javaObjectType` already
+// declares `T : Any`. Both return the same `Class` for these (non-primitive) classes.
 fun box(): String {
-    val cls = Handle::class.java
+    val cls = Handle::class.javaObjectType
 
     // The plugin generates a private native overload `isNumber(pointer: Long)` (same name, `(J)` sig).
     val stub = cls.getDeclaredMethod("isNumber", Long::class.javaPrimitiveType)!!
@@ -42,7 +45,7 @@ fun box(): String {
     val addStub = cls.getDeclaredMethod("add", Long::class.javaPrimitiveType, Int::class.javaPrimitiveType)!!
     if (addStub.returnType != Int::class.javaPrimitiveType) return "Fail: add(Long, Int) has wrong return type"
 
-    val overloaded = Overloaded::class.java
+    val overloaded = Overloaded::class.javaObjectType
     val long = Long::class.javaPrimitiveType
     val int = Int::class.javaPrimitiveType
 

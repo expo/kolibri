@@ -29,7 +29,7 @@ object Kolibri {
    * library that links Kolibri into its own `.so` must call this with that name before any Kolibri
    * class initializes: those classes call [load] without a name, which asks for `expo-kolibri`.
    */
-  fun load(libraryName: String) = synchronized(this) {
+  fun load(libraryName: String): Unit = synchronized(this) {
     if (loaded || loading) {
       return
     }

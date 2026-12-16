@@ -63,7 +63,7 @@ Kotlin, so nothing in your build refers to it directly. The `runtime` jar, the `
 and the Gradle plugin itself are the same for every release.
 
 Every release in [`gradle/kotlin-versions.txt`](gradle/kotlin-versions.txt) is built and tested on
-CI: 2.3.21, 2.4.0, 2.4.10, 2.4.20 and 2.4.21. A Kotlin release outside that list has no
+CI: 2.3.21, 2.4.0, 2.4.10, 2.4.20, 2.4.21 and 2.5.0. A Kotlin release outside that list has no
 compiler-plugin artifact, and the build fails resolving it.
 
 ### Building locally
