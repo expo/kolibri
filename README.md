@@ -18,7 +18,7 @@ Kolibri is published to Maven Central. Apply the Gradle plugin next to the Kotli
 ```kotlin
 // build.gradle.kts
 plugins {
-  kotlin("jvm") version "2.3.20" // or kotlin("android") — any release listed below
+  kotlin("jvm") version "2.3.21" // or kotlin("android") — any release listed below
   id("io.github.expo.kolibri") version "0.1.9"
 }
 ```
@@ -63,8 +63,8 @@ Kotlin, so nothing in your build refers to it directly. The `runtime` jar, the `
 and the Gradle plugin itself are the same for every release.
 
 Every release in [`gradle/kotlin-versions.txt`](gradle/kotlin-versions.txt) is built and tested on
-CI: 2.2.10, 2.2.20, 2.2.21, 2.3.0, 2.3.10, 2.3.20, 2.3.21, 2.4.0, 2.4.10, 2.4.20 and 2.4.21. A Kotlin
-release outside that list has no compiler-plugin artifact, and the build fails resolving it.
+CI: 2.3.21, 2.4.0, 2.4.10, 2.4.20 and 2.4.21. A Kotlin release outside that list has no
+compiler-plugin artifact, and the build fails resolving it.
 
 ### Building locally
 
@@ -73,7 +73,7 @@ the oldest supported release, applies. To try an unreleased Kolibri in a project
 your local Maven repository with the project's Kotlin:
 
 ```bash
-./gradlew publishToMavenLocal -PkotlinVersion=2.3.20
+./gradlew publishToMavenLocal -PkotlinVersion=2.3.21
 ```
 
 and add `mavenLocal()` to both `pluginManagement.repositories` in `settings.gradle.kts` and the
