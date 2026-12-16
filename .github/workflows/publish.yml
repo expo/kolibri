@@ -15,6 +15,9 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          # The compiler plugin is built with beverc, a git submodule (see settings.gradle.kts).
+          submodules: true
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -72,6 +75,9 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          # The compiler plugin is built with beverc, a git submodule (see settings.gradle.kts).
+          submodules: true
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4

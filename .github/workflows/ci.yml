@@ -28,6 +28,9 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          # The compiler plugin is built with beverc, a git submodule (see settings.gradle.kts).
+          submodules: true
 
       # Temurin, not Zulu: the runner image ships Temurin 17 in its tool cache, so this resolves
       # locally instead of downloading a JDK in every job.
@@ -78,6 +81,9 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          # The compiler plugin is built with beverc, a git submodule (see settings.gradle.kts).
+          submodules: true
 
       # Temurin, not Zulu: the runner image ships Temurin 17 in its tool cache, so this resolves
       # locally instead of downloading a JDK in every job.

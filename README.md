@@ -68,6 +68,12 @@ compiler-plugin artifact, and the build fails resolving it.
 
 ### Building locally
 
+The compiler plugin is written with [beverc](https://github.com/lukmccall/beverc), which is not
+published, so the build compiles it from the `third-party/beverc` submodule and bundles its runtime
+into the compiler-plugin jar. Clone with `--recurse-submodules`, or run
+`git submodule update --init` in an existing checkout; a build that includes Kolibri needs the
+submodule too.
+
 `-PkotlinVersion=<version>` makes the whole build use that Kotlin; without it the catalog's default,
 the oldest supported release, applies. To try an unreleased Kolibri in a project, publish it into
 your local Maven repository with the project's Kotlin:
@@ -83,3 +89,5 @@ project's `repositories`.
 `./gradlew :compiler-plugin:test -PkotlinVersion=<version>` against one. To add a release, append it
 to `gradle/kotlin-versions.txt` and run the script; if the release changed a compiler API the plugin
 uses, or the golden dumps, see [`compiler-plugin/compat/README.md`](compiler-plugin/compat/README.md).
+beverc is built against the same Kotlin, so it has to support the release as well (it keeps its own
+`gradle/kotlin-versions.txt`); update the `third-party/beverc` submodule to a commit that does.
