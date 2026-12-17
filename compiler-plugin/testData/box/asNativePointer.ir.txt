@@ -1,0 +1,398 @@
+FILE fqName:io.github.expo.kolibri fileName:/asNativePointer.kt
+  CLASS ANNOTATION_CLASS name:AsNativePointer modality:OPEN visibility:public superTypes:[kotlin.Annotation]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:io.github.expo.kolibri.AsNativePointer
+    CONSTRUCTOR visibility:public returnType:io.github.expo.kolibri.AsNativePointer [primary]
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS ANNOTATION_CLASS name:AsNativePointer modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Annotation
+  CLASS ANNOTATION_CLASS name:NativeMethod modality:OPEN visibility:public superTypes:[kotlin.Annotation]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:io.github.expo.kolibri.NativeMethod
+    CONSTRUCTOR visibility:public returnType:io.github.expo.kolibri.NativeMethod [primary]
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS ANNOTATION_CLASS name:NativeMethod modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Annotation
+  CLASS CLASS name:Handle modality:FINAL visibility:public superTypes:[io.github.expo.kolibri.NativeObject]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:io.github.expo.kolibri.Handle
+    CONSTRUCTOR visibility:public returnType:io.github.expo.kolibri.Handle [primary]
+      VALUE_PARAMETER kind:Regular name:pointer index:0 type:kotlin.Long
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> (pointer: kotlin.Long) declared in io.github.expo.kolibri.NativeObject'
+          ARG pointer: GET_VAR 'pointer: kotlin.Long declared in io.github.expo.kolibri.Handle.<init>' type=kotlin.Long origin=null
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Handle modality:FINAL visibility:public superTypes:[io.github.expo.kolibri.NativeObject]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in io.github.expo.kolibri.NativeObject
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in io.github.expo.kolibri.NativeObject
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in io.github.expo.kolibri.NativeObject
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:consume visibility:private modality:FINAL returnType:kotlin.Boolean [external]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:peer index:2 type:kotlin.Long
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:link visibility:private modality:FINAL returnType:kotlin.Long [external]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:first index:2 type:kotlin.Long
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:count index:3 type:kotlin.Int
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:second index:4 type:kotlin.Long
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:release visibility:private modality:FINAL returnType:kotlin.Unit [external]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:peer index:2 type:kotlin.Long
+    FUN name:consume visibility:public modality:FINAL returnType:kotlin.Boolean
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER kind:Regular name:peer index:1 type:io.github.expo.kolibri.Peer?
+        annotations:
+          AsNativePointer
+      annotations:
+        NativeMethod
+      BLOCK_BODY
+        VAR name:result type:kotlin.Boolean [val]
+          CALL 'private final fun consume (pointer: kotlin.Long, peer: kotlin.Long): kotlin.Boolean declared in io.github.expo.kolibri.Handle' type=kotlin.Boolean origin=null
+            ARG <this>: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.consume' type=io.github.expo.kolibri.Handle origin=null
+            ARG pointer: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public' type=kotlin.Long origin=null
+              receiver: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.consume' type=io.github.expo.kolibri.Handle origin=null
+            ARG peer: CALL 'public final fun nativePointerOf (obj: io.github.expo.kolibri.NativeObject?): kotlin.Long declared in io.github.expo.kolibri' type=kotlin.Long origin=null
+              ARG obj: GET_VAR 'peer: io.github.expo.kolibri.Peer? declared in io.github.expo.kolibri.Handle.consume' type=io.github.expo.kolibri.Peer? origin=null
+        CALL 'public final fun reachabilityFenceOf (obj: io.github.expo.kolibri.NativeObject?): kotlin.Unit declared in io.github.expo.kolibri' type=kotlin.Unit origin=null
+          ARG obj: GET_VAR 'peer: io.github.expo.kolibri.Peer? declared in io.github.expo.kolibri.Handle.consume' type=io.github.expo.kolibri.Peer? origin=null
+        RETURN type=kotlin.Nothing from='public final fun consume (peer: io.github.expo.kolibri.Peer?): kotlin.Boolean declared in io.github.expo.kolibri.Handle'
+          GET_VAR 'val result: kotlin.Boolean declared in io.github.expo.kolibri.Handle.consume' type=kotlin.Boolean origin=null
+    FUN name:link visibility:public modality:FINAL returnType:kotlin.Long
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER kind:Regular name:first index:1 type:io.github.expo.kolibri.Peer
+        annotations:
+          AsNativePointer
+      VALUE_PARAMETER kind:Regular name:count index:2 type:kotlin.Int
+      VALUE_PARAMETER kind:Regular name:second index:3 type:io.github.expo.kolibri.Peer?
+        annotations:
+          AsNativePointer
+      annotations:
+        NativeMethod
+      BLOCK_BODY
+        VAR name:result type:kotlin.Long [val]
+          CALL 'private final fun link (pointer: kotlin.Long, first: kotlin.Long, count: kotlin.Int, second: kotlin.Long): kotlin.Long declared in io.github.expo.kolibri.Handle' type=kotlin.Long origin=null
+            ARG <this>: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.link' type=io.github.expo.kolibri.Handle origin=null
+            ARG pointer: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public' type=kotlin.Long origin=null
+              receiver: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.link' type=io.github.expo.kolibri.Handle origin=null
+            ARG first: CALL 'public final fun nativePointerOf (obj: io.github.expo.kolibri.NativeObject?): kotlin.Long declared in io.github.expo.kolibri' type=kotlin.Long origin=null
+              ARG obj: GET_VAR 'first: io.github.expo.kolibri.Peer declared in io.github.expo.kolibri.Handle.link' type=io.github.expo.kolibri.Peer origin=null
+            ARG count: GET_VAR 'count: kotlin.Int declared in io.github.expo.kolibri.Handle.link' type=kotlin.Int origin=null
+            ARG second: CALL 'public final fun nativePointerOf (obj: io.github.expo.kolibri.NativeObject?): kotlin.Long declared in io.github.expo.kolibri' type=kotlin.Long origin=null
+              ARG obj: GET_VAR 'second: io.github.expo.kolibri.Peer? declared in io.github.expo.kolibri.Handle.link' type=io.github.expo.kolibri.Peer? origin=null
+        CALL 'public final fun reachabilityFenceOf (obj: io.github.expo.kolibri.NativeObject?): kotlin.Unit declared in io.github.expo.kolibri' type=kotlin.Unit origin=null
+          ARG obj: GET_VAR 'first: io.github.expo.kolibri.Peer declared in io.github.expo.kolibri.Handle.link' type=io.github.expo.kolibri.Peer origin=null
+        CALL 'public final fun reachabilityFenceOf (obj: io.github.expo.kolibri.NativeObject?): kotlin.Unit declared in io.github.expo.kolibri' type=kotlin.Unit origin=null
+          ARG obj: GET_VAR 'second: io.github.expo.kolibri.Peer? declared in io.github.expo.kolibri.Handle.link' type=io.github.expo.kolibri.Peer? origin=null
+        RETURN type=kotlin.Nothing from='public final fun link (first: io.github.expo.kolibri.Peer, count: kotlin.Int, second: io.github.expo.kolibri.Peer?): kotlin.Long declared in io.github.expo.kolibri.Handle'
+          GET_VAR 'val result: kotlin.Long declared in io.github.expo.kolibri.Handle.link' type=kotlin.Long origin=null
+    FUN name:release visibility:public modality:FINAL returnType:kotlin.Unit
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER kind:Regular name:peer index:1 type:io.github.expo.kolibri.Peer
+        annotations:
+          AsNativePointer
+      annotations:
+        NativeMethod
+      BLOCK_BODY
+        VAR name:result type:kotlin.Unit [val]
+          CALL 'private final fun release (pointer: kotlin.Long, peer: kotlin.Long): kotlin.Unit declared in io.github.expo.kolibri.Handle' type=kotlin.Unit origin=null
+            ARG <this>: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.release' type=io.github.expo.kolibri.Handle origin=null
+            ARG pointer: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public' type=kotlin.Long origin=null
+              receiver: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.release' type=io.github.expo.kolibri.Handle origin=null
+            ARG peer: CALL 'public final fun nativePointerOf (obj: io.github.expo.kolibri.NativeObject?): kotlin.Long declared in io.github.expo.kolibri' type=kotlin.Long origin=null
+              ARG obj: GET_VAR 'peer: io.github.expo.kolibri.Peer declared in io.github.expo.kolibri.Handle.release' type=io.github.expo.kolibri.Peer origin=null
+        CALL 'public final fun reachabilityFenceOf (obj: io.github.expo.kolibri.NativeObject?): kotlin.Unit declared in io.github.expo.kolibri' type=kotlin.Unit origin=null
+          ARG obj: GET_VAR 'peer: io.github.expo.kolibri.Peer declared in io.github.expo.kolibri.Handle.release' type=io.github.expo.kolibri.Peer origin=null
+        RETURN type=kotlin.Nothing from='public final fun release (peer: io.github.expo.kolibri.Peer): kotlin.Unit declared in io.github.expo.kolibri.Handle'
+          GET_VAR 'val result: kotlin.Unit declared in io.github.expo.kolibri.Handle.release' type=kotlin.Unit origin=null
+    PROPERTY FAKE_OVERRIDE name:nativePointer visibility:public modality:FINAL [fake_override,var]
+      overridden:
+        public final nativePointer: kotlin.Long declared in io.github.expo.kolibri.NativeObject
+      FUN FAKE_OVERRIDE name:<get-nativePointer> visibility:public modality:FINAL returnType:kotlin.Long [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.NativeObject
+        correspondingProperty: PROPERTY FAKE_OVERRIDE name:nativePointer visibility:public modality:FINAL [fake_override,var]
+        overridden:
+          public final fun <get-nativePointer> (): kotlin.Long declared in io.github.expo.kolibri.NativeObject
+      FUN FAKE_OVERRIDE name:<set-nativePointer> visibility:public modality:FINAL returnType:kotlin.Unit [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.NativeObject
+        VALUE_PARAMETER kind:Regular name:<set-?> index:1 type:kotlin.Long
+        correspondingProperty: PROPERTY FAKE_OVERRIDE name:nativePointer visibility:public modality:FINAL [fake_override,var]
+        overridden:
+          public final fun <set-nativePointer> (<set-?>: kotlin.Long): kotlin.Unit declared in io.github.expo.kolibri.NativeObject
+  CLASS CLASS name:NativeObject modality:ABSTRACT visibility:public superTypes:[kotlin.Any]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:io.github.expo.kolibri.NativeObject
+    PROPERTY name:nativePointer visibility:public modality:FINAL [var]
+      FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public
+        annotations:
+          Volatile
+          JvmField
+        EXPRESSION_BODY
+          GET_VAR 'pointer: kotlin.Long declared in io.github.expo.kolibri.NativeObject.<init>' type=kotlin.Long origin=null
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-nativePointer> visibility:public modality:FINAL returnType:kotlin.Long
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.NativeObject
+        correspondingProperty: PROPERTY name:nativePointer visibility:public modality:FINAL [var]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun <get-nativePointer> (): kotlin.Long declared in io.github.expo.kolibri.NativeObject'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public' type=kotlin.Long origin=null
+              receiver: GET_VAR '<this>: io.github.expo.kolibri.NativeObject declared in io.github.expo.kolibri.NativeObject.<get-nativePointer>' type=io.github.expo.kolibri.NativeObject origin=null
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<set-nativePointer> visibility:public modality:FINAL returnType:kotlin.Unit
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.NativeObject
+        VALUE_PARAMETER kind:Regular name:<set-?> index:1 type:kotlin.Long
+        correspondingProperty: PROPERTY name:nativePointer visibility:public modality:FINAL [var]
+        BLOCK_BODY
+          SET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public' type=kotlin.Unit origin=null
+            receiver: GET_VAR '<this>: io.github.expo.kolibri.NativeObject declared in io.github.expo.kolibri.NativeObject.<set-nativePointer>' type=io.github.expo.kolibri.NativeObject origin=null
+            value: GET_VAR '<set-?>: kotlin.Long declared in io.github.expo.kolibri.NativeObject.<set-nativePointer>' type=kotlin.Long origin=null
+    CONSTRUCTOR visibility:public returnType:io.github.expo.kolibri.NativeObject [primary]
+      VALUE_PARAMETER kind:Regular name:pointer index:0 type:kotlin.Long
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:NativeObject modality:ABSTRACT visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+  CLASS CLASS name:Peer modality:FINAL visibility:public superTypes:[io.github.expo.kolibri.NativeObject]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:io.github.expo.kolibri.Peer
+    CONSTRUCTOR visibility:public returnType:io.github.expo.kolibri.Peer [primary]
+      VALUE_PARAMETER kind:Regular name:pointer index:0 type:kotlin.Long
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> (pointer: kotlin.Long) declared in io.github.expo.kolibri.NativeObject'
+          ARG pointer: GET_VAR 'pointer: kotlin.Long declared in io.github.expo.kolibri.Peer.<init>' type=kotlin.Long origin=null
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Peer modality:FINAL visibility:public superTypes:[io.github.expo.kolibri.NativeObject]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in io.github.expo.kolibri.NativeObject
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in io.github.expo.kolibri.NativeObject
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in io.github.expo.kolibri.NativeObject
+    PROPERTY FAKE_OVERRIDE name:nativePointer visibility:public modality:FINAL [fake_override,var]
+      overridden:
+        public final nativePointer: kotlin.Long declared in io.github.expo.kolibri.NativeObject
+      FUN FAKE_OVERRIDE name:<get-nativePointer> visibility:public modality:FINAL returnType:kotlin.Long [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.NativeObject
+        correspondingProperty: PROPERTY FAKE_OVERRIDE name:nativePointer visibility:public modality:FINAL [fake_override,var]
+        overridden:
+          public final fun <get-nativePointer> (): kotlin.Long declared in io.github.expo.kolibri.NativeObject
+      FUN FAKE_OVERRIDE name:<set-nativePointer> visibility:public modality:FINAL returnType:kotlin.Unit [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.NativeObject
+        VALUE_PARAMETER kind:Regular name:<set-?> index:1 type:kotlin.Long
+        correspondingProperty: PROPERTY FAKE_OVERRIDE name:nativePointer visibility:public modality:FINAL [fake_override,var]
+        overridden:
+          public final fun <set-nativePointer> (<set-?>: kotlin.Long): kotlin.Unit declared in io.github.expo.kolibri.NativeObject
+  FUN name:box visibility:public modality:FINAL returnType:kotlin.String
+    BLOCK_BODY
+      VAR name:cls type:java.lang.Class<io.github.expo.kolibri.Handle> [val]
+        CALL 'public final fun <get-javaObjectType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaObjectType>>): java.lang.Class<T of kotlin.jvm.<get-javaObjectType>> declared in kotlin.jvm' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=GET_PROPERTY
+          TYPE_ARG T: io.github.expo.kolibri.Handle
+          ARG <this>: CLASS_REFERENCE 'CLASS CLASS name:Handle modality:FINAL visibility:public superTypes:[io.github.expo.kolibri.NativeObject]' type=kotlin.reflect.KClass<io.github.expo.kolibri.Handle>
+      VAR name:long type:java.lang.Class<kotlin.Long>? [val]
+        CALL 'public final fun <get-javaPrimitiveType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaPrimitiveType>>): java.lang.Class<T of kotlin.jvm.<get-javaPrimitiveType>>? declared in kotlin.jvm' type=java.lang.Class<kotlin.Long>? origin=GET_PROPERTY
+          TYPE_ARG T: kotlin.Long
+          ARG <this>: CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB CLASS name:Long modality:FINAL visibility:public superTypes:[kotlin.Number; kotlin.Comparable<kotlin.Long>; java.io.Serializable]' type=kotlin.reflect.KClass<kotlin.Long>
+      VAR name:int type:java.lang.Class<kotlin.Int>? [val]
+        CALL 'public final fun <get-javaPrimitiveType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaPrimitiveType>>): java.lang.Class<T of kotlin.jvm.<get-javaPrimitiveType>>? declared in kotlin.jvm' type=java.lang.Class<kotlin.Int>? origin=GET_PROPERTY
+          TYPE_ARG T: kotlin.Int
+          ARG <this>: CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB CLASS name:Int modality:FINAL visibility:public superTypes:[kotlin.Number; kotlin.Comparable<kotlin.Int>; java.io.Serializable]' type=kotlin.reflect.KClass<kotlin.Int>
+      VAR name:peer type:java.lang.Class<io.github.expo.kolibri.Peer> [val]
+        CALL 'public final fun <get-javaObjectType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaObjectType>>): java.lang.Class<T of kotlin.jvm.<get-javaObjectType>> declared in kotlin.jvm' type=java.lang.Class<io.github.expo.kolibri.Peer> origin=GET_PROPERTY
+          TYPE_ARG T: io.github.expo.kolibri.Peer
+          ARG <this>: CLASS_REFERENCE 'CLASS CLASS name:Peer modality:FINAL visibility:public superTypes:[io.github.expo.kolibri.NativeObject]' type=kotlin.reflect.KClass<io.github.expo.kolibri.Peer>
+      VAR name:consume type:java.lang.reflect.Method [val]
+        CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=java.lang.reflect.Method origin=EXCLEXCL
+          TYPE_ARG T0: @[FlexibleNullability] java.lang.reflect.Method
+          ARG arg0: CALL 'public open fun getDeclaredMethod (p0: @[FlexibleNullability] kotlin.String?, vararg p1: @[FlexibleNullability] java.lang.Class<*>?): @[FlexibleNullability] java.lang.reflect.Method? declared in java.lang.Class' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+            ARG <this>: GET_VAR 'val cls: java.lang.Class<io.github.expo.kolibri.Handle> declared in io.github.expo.kolibri.box' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=null
+            ARG p0: CONST String type=kotlin.String value="consume"
+            ARG p1: VARARG type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.Class<*>?>? varargElementType=@[FlexibleNullability] java.lang.Class<*>?
+              GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+              GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+            ARG <this>: CALL 'public open fun isNative (p0: kotlin.Int): kotlin.Boolean declared in java.lang.reflect.Modifier' type=kotlin.Boolean origin=null
+              ARG p0: CALL 'public open fun getModifiers (): kotlin.Int declared in java.lang.reflect.Method' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val consume: java.lang.reflect.Method declared in io.github.expo.kolibri.box' type=java.lang.reflect.Method origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+            CONST String type=kotlin.String value="Fail: consume(Long, Long) is not native"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public open fun isNative (p0: kotlin.Int): kotlin.Boolean declared in java.lang.reflect.Modifier' type=kotlin.Boolean origin=null
+            ARG p0: CALL 'public open fun getModifiers (): kotlin.Int declared in java.lang.reflect.Method' type=kotlin.Int origin=GET_PROPERTY
+              ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=java.lang.reflect.Method origin=EXCLEXCL
+                TYPE_ARG T0: @[FlexibleNullability] java.lang.reflect.Method
+                ARG arg0: CALL 'public open fun getDeclaredMethod (p0: @[FlexibleNullability] kotlin.String?, vararg p1: @[FlexibleNullability] java.lang.Class<*>?): @[FlexibleNullability] java.lang.reflect.Method? declared in java.lang.Class' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                  ARG <this>: GET_VAR 'val cls: java.lang.Class<io.github.expo.kolibri.Handle> declared in io.github.expo.kolibri.box' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=null
+                  ARG p0: CONST String type=kotlin.String value="consume"
+                  ARG p1: VARARG type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.Class<*>?>? varargElementType=@[FlexibleNullability] java.lang.Class<*>?
+                    GET_VAR 'val peer: java.lang.Class<io.github.expo.kolibri.Peer> declared in io.github.expo.kolibri.box' type=java.lang.Class<io.github.expo.kolibri.Peer> origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+            CONST String type=kotlin.String value="Fail: consume(Peer) is still native"
+      VAR name:link type:java.lang.reflect.Method [val]
+        CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=java.lang.reflect.Method origin=EXCLEXCL
+          TYPE_ARG T0: @[FlexibleNullability] java.lang.reflect.Method
+          ARG arg0: CALL 'public open fun getDeclaredMethod (p0: @[FlexibleNullability] kotlin.String?, vararg p1: @[FlexibleNullability] java.lang.Class<*>?): @[FlexibleNullability] java.lang.reflect.Method? declared in java.lang.Class' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+            ARG <this>: GET_VAR 'val cls: java.lang.Class<io.github.expo.kolibri.Handle> declared in io.github.expo.kolibri.box' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=null
+            ARG p0: CONST String type=kotlin.String value="link"
+            ARG p1: VARARG type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.Class<*>?>? varargElementType=@[FlexibleNullability] java.lang.Class<*>?
+              GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+              GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+              GET_VAR 'val int: java.lang.Class<kotlin.Int>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Int>? origin=null
+              GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+            ARG <this>: CALL 'public open fun isNative (p0: kotlin.Int): kotlin.Boolean declared in java.lang.reflect.Modifier' type=kotlin.Boolean origin=null
+              ARG p0: CALL 'public open fun getModifiers (): kotlin.Int declared in java.lang.reflect.Method' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val link: java.lang.reflect.Method declared in io.github.expo.kolibri.box' type=java.lang.reflect.Method origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+            CONST String type=kotlin.String value="Fail: link(Long, Long, Int, Long) is not native"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public open fun getReturnType (): @[FlexibleNullability] java.lang.Class<*>? declared in java.lang.reflect.Method' type=@[FlexibleNullability] java.lang.Class<*>? origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val link: java.lang.reflect.Method declared in io.github.expo.kolibri.box' type=java.lang.reflect.Method origin=null
+              ARG arg1: CALL 'public final fun <get-javaPrimitiveType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaPrimitiveType>>): java.lang.Class<T of kotlin.jvm.<get-javaPrimitiveType>>? declared in kotlin.jvm' type=java.lang.Class<kotlin.Long>? origin=GET_PROPERTY
+                TYPE_ARG T: kotlin.Long
+                ARG <this>: CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB CLASS name:Long modality:FINAL visibility:public superTypes:[kotlin.Number; kotlin.Comparable<kotlin.Long>; java.io.Serializable]' type=kotlin.reflect.KClass<kotlin.Long>
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+            CONST String type=kotlin.String value="Fail: link(Long, Long, Int, Long) has wrong return type"
+      VAR name:release type:java.lang.reflect.Method [val]
+        CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=java.lang.reflect.Method origin=EXCLEXCL
+          TYPE_ARG T0: @[FlexibleNullability] java.lang.reflect.Method
+          ARG arg0: CALL 'public open fun getDeclaredMethod (p0: @[FlexibleNullability] kotlin.String?, vararg p1: @[FlexibleNullability] java.lang.Class<*>?): @[FlexibleNullability] java.lang.reflect.Method? declared in java.lang.Class' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+            ARG <this>: GET_VAR 'val cls: java.lang.Class<io.github.expo.kolibri.Handle> declared in io.github.expo.kolibri.box' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=null
+            ARG p0: CONST String type=kotlin.String value="release"
+            ARG p1: VARARG type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.Class<*>?>? varargElementType=@[FlexibleNullability] java.lang.Class<*>?
+              GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+              GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+            ARG <this>: CALL 'public open fun isNative (p0: kotlin.Int): kotlin.Boolean declared in java.lang.reflect.Modifier' type=kotlin.Boolean origin=null
+              ARG p0: CALL 'public open fun getModifiers (): kotlin.Int declared in java.lang.reflect.Method' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val release: java.lang.reflect.Method declared in io.github.expo.kolibri.box' type=java.lang.reflect.Method origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+            CONST String type=kotlin.String value="Fail: release(Long, Long) is not native"
+      TRY type=kotlin.Unit
+        try: BLOCK type=kotlin.Nothing origin=null
+          TYPE_OP type=kotlin.Unit origin=IMPLICIT_COERCION_TO_UNIT typeOperand=kotlin.Unit
+            CALL 'public final fun consume (peer: io.github.expo.kolibri.Peer?): kotlin.Boolean declared in io.github.expo.kolibri.Handle' type=kotlin.Boolean origin=null
+              ARG <this>: CONSTRUCTOR_CALL 'public constructor <init> (pointer: kotlin.Long) declared in io.github.expo.kolibri.Handle' type=io.github.expo.kolibri.Handle origin=null
+                ARG pointer: CONST Long type=kotlin.Long value=1
+              ARG peer: CONST Null type=kotlin.Nothing? value=null
+          RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+            CONST String type=kotlin.String value="Fail: consume(null) did not reach the native overload"
+        CATCH parameter=val e: java.lang.UnsatisfiedLinkError declared in io.github.expo.kolibri.box
+          VAR CATCH_PARAMETER name:e type:java.lang.UnsatisfiedLinkError [val]
+          BLOCK type=kotlin.Unit origin=null
+            WHEN type=kotlin.Unit origin=IF
+              BRANCH
+                if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                  ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                    ARG arg0: BLOCK type=kotlin.Boolean? origin=SAFE_CALL
+                      VAR IR_TEMPORARY_VARIABLE name:tmp_0 type:kotlin.String? [val]
+                        CALL 'public open fun <get-message> (): kotlin.String? declared in java.lang.UnsatisfiedLinkError' type=kotlin.String? origin=GET_PROPERTY
+                          ARG <this>: GET_VAR 'val e: java.lang.UnsatisfiedLinkError declared in io.github.expo.kolibri.box' type=java.lang.UnsatisfiedLinkError origin=null
+                      WHEN type=kotlin.Boolean? origin=null
+                        BRANCH
+                          if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                            ARG arg0: GET_VAR 'val tmp_0: kotlin.String? declared in io.github.expo.kolibri.box' type=kotlin.String? origin=null
+                            ARG arg1: CONST Null type=kotlin.Nothing? value=null
+                          then: CONST Null type=kotlin.Nothing? value=null
+                        BRANCH
+                          if: CONST Boolean type=kotlin.Boolean value=true
+                          then: CALL 'public final fun contains (<this>: kotlin.CharSequence, other: kotlin.CharSequence, ignoreCase: kotlin.Boolean): kotlin.Boolean declared in kotlin.text' type=kotlin.Boolean origin=null
+                            ARG <this>: TYPE_OP type=kotlin.String origin=IMPLICIT_CAST typeOperand=kotlin.String
+                              GET_VAR 'val tmp_0: kotlin.String? declared in io.github.expo.kolibri.box' type=kotlin.String? origin=null
+                            ARG other: CONST String type=kotlin.String value="consume"
+                    ARG arg1: CONST Boolean type=kotlin.Boolean value=true
+                then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+                  STRING_CONCATENATION type=kotlin.String
+                    CONST String type=kotlin.String value="Fail: unexpected link error "
+                    CALL 'public open fun <get-message> (): kotlin.String? declared in java.lang.UnsatisfiedLinkError' type=kotlin.String? origin=GET_PROPERTY
+                      ARG <this>: GET_VAR 'val e: java.lang.UnsatisfiedLinkError declared in io.github.expo.kolibri.box' type=java.lang.UnsatisfiedLinkError origin=null
+      RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+        CONST String type=kotlin.String value="OK"
+  FUN name:nativePointerOf visibility:public modality:FINAL returnType:kotlin.Long
+    VALUE_PARAMETER kind:Regular name:obj index:0 type:io.github.expo.kolibri.NativeObject?
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun nativePointerOf (obj: io.github.expo.kolibri.NativeObject?): kotlin.Long declared in io.github.expo.kolibri'
+        BLOCK type=kotlin.Long origin=ELVIS
+          VAR IR_TEMPORARY_VARIABLE name:tmp_1 type:kotlin.Long? [val]
+            BLOCK type=kotlin.Long? origin=SAFE_CALL
+              VAR IR_TEMPORARY_VARIABLE name:tmp_2 type:io.github.expo.kolibri.NativeObject? [val]
+                GET_VAR 'obj: io.github.expo.kolibri.NativeObject? declared in io.github.expo.kolibri.nativePointerOf' type=io.github.expo.kolibri.NativeObject? origin=null
+              WHEN type=kotlin.Long? origin=null
+                BRANCH
+                  if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                    ARG arg0: GET_VAR 'val tmp_2: io.github.expo.kolibri.NativeObject? declared in io.github.expo.kolibri.nativePointerOf' type=io.github.expo.kolibri.NativeObject? origin=null
+                    ARG arg1: CONST Null type=kotlin.Nothing? value=null
+                  then: CONST Null type=kotlin.Nothing? value=null
+                BRANCH
+                  if: CONST Boolean type=kotlin.Boolean value=true
+                  then: CALL 'public final fun <get-nativePointer> (): kotlin.Long declared in io.github.expo.kolibri.NativeObject' type=kotlin.Long origin=GET_PROPERTY
+                    ARG <this>: TYPE_OP type=io.github.expo.kolibri.NativeObject origin=IMPLICIT_CAST typeOperand=io.github.expo.kolibri.NativeObject
+                      GET_VAR 'val tmp_2: io.github.expo.kolibri.NativeObject? declared in io.github.expo.kolibri.nativePointerOf' type=io.github.expo.kolibri.NativeObject? origin=null
+          WHEN type=kotlin.Long origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                ARG arg0: GET_VAR 'val tmp_1: kotlin.Long? declared in io.github.expo.kolibri.nativePointerOf' type=kotlin.Long? origin=null
+                ARG arg1: CONST Null type=kotlin.Nothing? value=null
+              then: CONST Long type=kotlin.Long value=0
+            BRANCH
+              if: CONST Boolean type=kotlin.Boolean value=true
+              then: GET_VAR 'val tmp_1: kotlin.Long? declared in io.github.expo.kolibri.nativePointerOf' type=kotlin.Long? origin=null
+  FUN name:reachabilityFenceOf visibility:public modality:FINAL returnType:kotlin.Unit
+    VALUE_PARAMETER kind:Regular name:obj index:0 type:io.github.expo.kolibri.NativeObject?
+    BLOCK_BODY

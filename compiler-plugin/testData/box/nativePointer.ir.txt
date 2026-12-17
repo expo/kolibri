@@ -39,13 +39,13 @@ FILE fqName:io.github.expo.kolibri fileName:/nativePointer.kt
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
       overridden:
         public open fun toString (): kotlin.String declared in io.github.expo.kolibri.NativeBase
-    FUN GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] name:add visibility:private modality:FINAL returnType:kotlin.Int [external]
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:add visibility:private modality:FINAL returnType:kotlin.Int [external]
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
-      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] kind:Regular name:pointer index:1 type:kotlin.Long
-      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] kind:Regular name:x index:2 type:kotlin.Int
-    FUN GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] name:isNumber visibility:private modality:FINAL returnType:kotlin.Boolean [external]
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:x index:2 type:kotlin.Int
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:isNumber visibility:private modality:FINAL returnType:kotlin.Boolean [external]
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
-      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] kind:Regular name:pointer index:1 type:kotlin.Long
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
     FUN name:add visibility:public modality:FINAL returnType:kotlin.Int
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
       VALUE_PARAMETER kind:Regular name:x index:1 type:kotlin.Int
@@ -130,15 +130,15 @@ FILE fqName:io.github.expo.kolibri fileName:/nativePointer.kt
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
       overridden:
         public open fun toString (): kotlin.String declared in io.github.expo.kolibri.NativeBase
-    FUN GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] name:foo visibility:private modality:FINAL returnType:kotlin.Int [external]
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:foo visibility:private modality:FINAL returnType:kotlin.Int [external]
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Overloaded
-      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] kind:Regular name:pointer index:1 type:kotlin.Long
-      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] kind:Regular name:a index:2 type:kotlin.Int
-    FUN GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] name:foo visibility:private modality:FINAL returnType:kotlin.Int [external]
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:a index:2 type:kotlin.Int
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:foo visibility:private modality:FINAL returnType:kotlin.Int [external]
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Overloaded
-      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] kind:Regular name:pointer index:1 type:kotlin.Long
-      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] kind:Regular name:a index:2 type:kotlin.Int
-      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.fir.NativePointerStubGenerator.Key] kind:Regular name:b index:3 type:kotlin.Int
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:a index:2 type:kotlin.Int
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:b index:3 type:kotlin.Int
     FUN name:foo visibility:public modality:FINAL returnType:kotlin.Int
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Overloaded
       VALUE_PARAMETER kind:Regular name:a index:1 type:kotlin.Int

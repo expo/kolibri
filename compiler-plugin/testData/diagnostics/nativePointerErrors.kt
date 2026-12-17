@@ -27,7 +27,7 @@ class NoField {
     @NativeMethod external fun <!NATIVE_METHOD_MISSING_POINTER_FIELD!>broken<!>(): Boolean
 }
 
-// Top-level functions are silently ignored by the stub generator, so they must be rejected.
+// No native overload is generated for top-level functions, so they must be rejected.
 @NativeMethod external fun <!NATIVE_METHOD_NOT_A_MEMBER!>topLevel<!>(): Boolean
 
 // An @AsNativePointer argument crosses as its raw pointer, so it must be a NativeObject.

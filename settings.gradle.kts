@@ -26,6 +26,17 @@ dependencyResolutionManagement {
 
 rootProject.name = "kolibri"
 
+// The compiler plugin is written with beverc (https://github.com/lukmccall/beverc), which is not
+// published, so it is a git submodule built from source (`git submodule update --init`). It is
+// compiled against the same Kotlin as this build: `-PkotlinVersion` reaches included builds too,
+// and both builds support the same releases (gradle/kotlin-versions.txt).
+includeBuild("third-party/beverc") {
+  dependencySubstitution {
+    substitute(module("beverc:beverc-runtime")).using(project(":beverc-runtime"))
+    substitute(module("beverc:compiler-plugin")).using(project(":compiler-plugin"))
+  }
+}
+
 include("runtime")
 include("kolibri-android")
 include("compiler-plugin")

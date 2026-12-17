@@ -1,5 +1,6 @@
 package io.github.expo.kolibri.compiler.fir
 
+import io.github.expo.kolibri.compiler.KolibriNames
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.diagnostics.reportOn
 import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
@@ -12,22 +13,19 @@ import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.coneType
 import org.jetbrains.kotlin.fir.types.constructClassLikeType
 import org.jetbrains.kotlin.fir.types.isSubtypeOf
-import org.jetbrains.kotlin.name.ClassId
-import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
 
 /**
  * Frontend validation for `@NativeMethod`/`@AsNativePointer` (see [KolibriDiagnostics]). Runs
- * before the stub generator's output matters, so misuse is reported where it is written instead
- * of surfacing as an IR-transformer crash or a runtime `UnsatisfiedLinkError`.
+ * before the IR phase of `KolibriPlugin` rewrites the annotated functions, so misuse is reported
+ * where it is written instead of surfacing as a template failure or a runtime `UnsatisfiedLinkError`.
  *
  * This is the release-independent core; `NativePointerCheckers` in `compat/checkers/<version>`
  * adapts it to the FIR checker API of each supported Kotlin, which is why the containing class
  * arrives pre-resolved instead of being read off the [CheckerContext] here.
  */
 internal object NativeMethodCheck {
-  private val NATIVE_OBJECT_CLASS_ID = ClassId.topLevel(FqName("io.github.expo.kolibri.NativeObject"))
-  private val nativePointerName = Name.identifier("nativePointer")
+  private val nativePointerName = Name.identifier(KolibriNames.NATIVE_POINTER)
 
   /**
    * @param containingClass the class [declaration] is a direct member of, or null for a top-level
@@ -42,7 +40,7 @@ internal object NativeMethodCheck {
     val session = context.session
     checkAsNativePointerParameters(declaration, context, reporter)
 
-    if (!declaration.hasAnnotation(NativePointerStubGenerator.NATIVE_METHOD_CLASS_ID, session)) {
+    if (!declaration.hasAnnotation(KolibriNames.NATIVE_METHOD_CLASS_ID, session)) {
       return
     }
     if (containingClass == null) {
@@ -65,9 +63,9 @@ internal object NativeMethodCheck {
     val session = context.session
     // Nullable on purpose: a null handle crosses as a 0 pointer (see `nativePointerOf`).
     val nativeObjectType: ConeKotlinType =
-      NATIVE_OBJECT_CLASS_ID.constructClassLikeType(emptyArray(), isMarkedNullable = true)
+      KolibriNames.NATIVE_OBJECT_CLASS_ID.constructClassLikeType(emptyArray(), isMarkedNullable = true)
     for (parameter in declaration.valueParameters) {
-      if (!parameter.hasAnnotation(NativePointerStubGenerator.AS_NATIVE_POINTER_CLASS_ID, session)) {
+      if (!parameter.hasAnnotation(KolibriNames.AS_NATIVE_POINTER_CLASS_ID, session)) {
         continue
       }
       if (!parameter.returnTypeRef.coneType.isSubtypeOf(nativeObjectType, session)) {

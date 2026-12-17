@@ -64,8 +64,25 @@ idea {
 
 val testArtifacts: Configuration by configurations.creating
 
+// beverc's runtime (template API, FIR/IR materializers) and its kotlinx-serialization-core run inside
+// the compiler next to this plugin. beverc is not published (it is built from the
+// third-party/beverc submodule), so instead of becoming dependencies of the published artifact they
+// are bundled into the plugin jar (see `tasks.jar`) — `compileOnly` keeps them out of the POM.
+val bundled: Configuration by configurations.creating {
+  isCanBeConsumed = false
+}
+configurations.compileOnly { extendsFrom(bundled) }
+configurations.testRuntimeOnly { extendsFrom(bundled) }
+
 dependencies {
   compileOnly(libs.kotlin.compiler)
+
+  bundled("beverc:beverc-runtime") {
+    // The compiler that loads the plugin provides the Kotlin standard library.
+    exclude(group = "org.jetbrains.kotlin")
+  }
+  // Captures the `template {}` and `@Shape` code of this module into the models the runtime applies.
+  kotlinCompilerPluginClasspathMain("beverc:compiler-plugin")
 
   testFixturesApi(libs.kotlin.test.junit5)
   testFixturesApi(libs.kotlin.test.framework)
@@ -87,6 +104,22 @@ buildConfig {
 
   packageName("io.github.expo.kolibri.compiler")
   buildConfigField("String", "KOTLIN_PLUGIN_ID", "\"io.github.expo.kolibri.compiler\"")
+}
+
+tasks.jar {
+  dependsOn(bundled)
+  from({ bundled.map { zipTree(it) } }) {
+    // Only the classes and their `.kotlin_module` files: the manifest is this jar's own, and module
+    // descriptors and Android shrinker rules mean nothing on the compiler's plugin classpath.
+    exclude(
+      "META-INF/MANIFEST.MF",
+      "module-info.class",
+      "META-INF/versions/**",
+      "META-INF/com.android.tools/**",
+      "META-INF/proguard/**",
+    )
+    includeEmptyDirs = false
+  }
 }
 
 tasks.test {
