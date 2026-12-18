@@ -2,6 +2,7 @@ package io.github.expo.kolibri.compiler
 
 import beverc.Dynamic
 import beverc.ParameterSplice
+import beverc.ReturnTypeSplice
 import beverc.Shape
 import beverc.This
 import beverc.callFunction
@@ -35,10 +36,7 @@ import org.jetbrains.kotlin.name.FqName
  * unambiguously and the C++ side needs no name mangling.
  */
 @Shape
-private abstract class NativeOverloadShape<R> {
-  @Suppress("unused") // Read by beverc: the template of the generated overload.
-  private external fun overload(pointer: Long, vararg parameters: ParameterSplice): R
-}
+private external fun overload(pointer: Long, vararg parameters: ParameterSplice): ReturnTypeSplice
 
 /** Marks the native overloads in FIR and IR. */
 object NativeOverloadKey : GeneratedDeclarationKey()
@@ -46,7 +44,7 @@ object NativeOverloadKey : GeneratedDeclarationKey()
 /**
  * The whole `@NativeMethod` / `@AsNativePointer` transform, written with beverc:
  *
- *  - FIR declares the native overload of each `@NativeMethod` function (see [NativeOverloadShape]).
+ *  - FIR declares the native overload of each `@NativeMethod` function (see [overload]).
  *  - IR rewrites the original, which loses its `external` flag, into a delegate to exactly that overload:
  *    `return foo(nativePointer, args)`, each `@AsNativePointer` argument passed as `nativePointerOf(arg)`
  *    and fenced with `reachabilityFenceOf(arg)` after the call, so the GC cannot free a peer the native
@@ -58,10 +56,9 @@ object NativeOverloadKey : GeneratedDeclarationKey()
 val KolibriPlugin = bevercPlugin {
   functionsAnnotatedWith(NATIVE_METHOD) {
     sibling(
-      shape = shape(NativeOverloadShape::class),
-      member = "overload",
+      shape = shape(::overload),
       key = NativeOverloadKey,
-      typeArguments = { listOf(original.resolvedReturnType) },
+      returnType = { original.resolvedReturnType },
       parameters = {
         val long = session.builtinTypes.longType.coneType
         original.valueParameterSymbols.map { parameter ->

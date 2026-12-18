@@ -68,7 +68,7 @@ compiler-plugin artifact, and the build fails resolving it.
 
 ### Building locally
 
-The compiler plugin is written with [beverc](https://github.com/lukmccall/beverc), which is not
+The compiler plugin is written with [beverc](https://github.com/expo/beverc), which is not
 published, so the build compiles it from the `third-party/beverc` submodule and bundles its runtime
 into the compiler-plugin jar. Clone with `--recurse-submodules`, or run
 `git submodule update --init` in an existing checkout; a build that includes Kolibri needs the

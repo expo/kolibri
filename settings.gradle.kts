@@ -26,7 +26,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "kolibri"
 
-// The compiler plugin is written with beverc (https://github.com/lukmccall/beverc), which is not
+// The compiler plugin is written with beverc (https://github.com/expo/beverc), which is not
 // published, so it is a git submodule built from source (`git submodule update --init`). It is
 // compiled against the same Kotlin as this build: `-PkotlinVersion` reaches included builds too,
 // and both builds support the same releases (gradle/kotlin-versions.txt).
