@@ -29,12 +29,15 @@ namespace expo::kolibri::binary {
   };
 
   /**
-   * Fixed capacity of each thread-local buffer. Deliberately not growable: most payloads are
-   * small, and anything larger falls back to the element-wise conversion path instead of paying
-   * for re-registration machinery. 256 KiB keeps arrays up to ~32k doubles on the fast path at
-   * the cost of 256 KiB of lazily-allocated memory per bridge thread (in practice: one).
+   * Fixed capacity of each thread-local buffer. Deliberately not growable, so it never has to be
+   * registered with Kotlin again; a larger payload falls back to the element-wise conversion path.
+   *
+   * The capacity is address space, not memory: pages are committed as payloads are first written to
+   * them, so a thread pays for its largest payload and nothing else. It is set well above what a
+   * large list needs because the fallback is a cliff - on a phone, 10,000 small records take four to
+   * six times longer through it than through the buffer.
    */
-  inline constexpr size_t kBufferCapacity = 256 * 1024;
+  inline constexpr size_t kBufferCapacity = 4 * 1024 * 1024;
 
   /**
    * Compile-time switch for buffer-format validation in the decoders.

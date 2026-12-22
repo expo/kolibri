@@ -171,8 +171,8 @@ namespace expo::kolibri::tests {
 
     jboolean overflowReturnsFalse(JNIEnv*) {
       BinaryBuffer& buffer = BinaryBuffer::shared();
-      // 40k doubles = 320 KiB > kBufferCapacity (256 KiB). Never grows: reports and clears.
-      const std::vector<double> tooBig(40'000);
+      // More doubles than kBufferCapacity holds. Never grows: reports and clears.
+      const std::vector<double> tooBig(kBufferCapacity / sizeof(double) + 1);
       KOLIBRI_EXPECT(!toBinary(tooBig, buffer));
       KOLIBRI_EXPECT_EQ(buffer.size(), size_t{0});
 
