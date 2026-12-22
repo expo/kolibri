@@ -95,9 +95,10 @@ class BinaryCodecTests : NativeTestBase() {
 
   @Test
   fun `an oversized payload reports overflow instead of growing the buffer`() {
-    // 40k doubles = 320 KiB > the fixed 256 KiB capacity, on both sides of the bridge.
+    // More doubles than the fixed capacity holds, on both sides of the bridge.
     assertTrue(nativeOverflowReturnsFalse())
-    val tooBig = DoubleArray(40_000)
-    assertEquals(DID_NOT_FIT, BinaryBuffer.shared().encodeValue(tooBig))
+    val buffer = BinaryBuffer.shared().duplicateView()
+    val tooBig = DoubleArray(buffer.limit / Double.SIZE_BYTES + 1)
+    assertEquals(DID_NOT_FIT, buffer.encodeValue(tooBig))
   }
 }
