@@ -1,0 +1,239 @@
+FILE fqName:dalvik.annotation.optimization fileName:/FastNative.kt
+  CLASS ANNOTATION_CLASS name:FastNative modality:OPEN visibility:public superTypes:[kotlin.Annotation]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:dalvik.annotation.optimization.FastNative
+    CONSTRUCTOR visibility:public returnType:dalvik.annotation.optimization.FastNative [primary]
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS ANNOTATION_CLASS name:FastNative modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Annotation
+FILE fqName:io.github.expo.kolibri fileName:/fastNative.kt
+  CLASS ANNOTATION_CLASS name:NativeMethod modality:OPEN visibility:public superTypes:[kotlin.Annotation]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:io.github.expo.kolibri.NativeMethod
+    CONSTRUCTOR visibility:public returnType:io.github.expo.kolibri.NativeMethod [primary]
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS ANNOTATION_CLASS name:NativeMethod modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Annotation
+  CLASS ANNOTATION_CLASS name:Other modality:OPEN visibility:public superTypes:[kotlin.Annotation]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:io.github.expo.kolibri.Other
+    CONSTRUCTOR visibility:public returnType:io.github.expo.kolibri.Other [primary]
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS ANNOTATION_CLASS name:Other modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Annotation
+  CLASS CLASS name:Handle modality:FINAL visibility:public superTypes:[kotlin.Any]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:io.github.expo.kolibri.Handle
+    PROPERTY name:nativePointer visibility:public modality:FINAL [val]
+      FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public [final]
+        annotations:
+          JvmField
+        EXPRESSION_BODY
+          GET_VAR 'nativePointer: kotlin.Long declared in io.github.expo.kolibri.Handle.<init>' type=kotlin.Long origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-nativePointer> visibility:public modality:FINAL returnType:kotlin.Long
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+        correspondingProperty: PROPERTY name:nativePointer visibility:public modality:FINAL [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun <get-nativePointer> (): kotlin.Long declared in io.github.expo.kolibri.Handle'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public [final]' type=kotlin.Long origin=null
+              receiver: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.<get-nativePointer>' type=io.github.expo.kolibri.Handle origin=null
+    CONSTRUCTOR visibility:public returnType:io.github.expo.kolibri.Handle [primary]
+      VALUE_PARAMETER kind:Regular name:nativePointer index:0 type:kotlin.Long
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Handle modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:get visibility:private modality:FINAL returnType:kotlin.Int [external]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:a index:2 type:kotlin.Int
+      annotations:
+        FastNative
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:get visibility:private modality:FINAL returnType:kotlin.Int [external]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:a index:2 type:kotlin.Int
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:b index:3 type:kotlin.Int
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:isNumber visibility:private modality:FINAL returnType:kotlin.Boolean [external]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
+      annotations:
+        FastNative
+    FUN GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] name:isString visibility:private modality:FINAL returnType:kotlin.Boolean [external]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER GENERATED[io.github.expo.kolibri.compiler.NativeOverloadKey] kind:Regular name:pointer index:1 type:kotlin.Long
+    FUN name:get visibility:public modality:FINAL returnType:kotlin.Int
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER kind:Regular name:a index:1 type:kotlin.Int
+      annotations:
+        NativeMethod
+        FastNative
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun get (a: kotlin.Int): kotlin.Int declared in io.github.expo.kolibri.Handle'
+          CALL 'private final fun get (pointer: kotlin.Long, a: kotlin.Int): kotlin.Int declared in io.github.expo.kolibri.Handle' type=kotlin.Int origin=null
+            ARG <this>: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.get' type=io.github.expo.kolibri.Handle origin=null
+            ARG pointer: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public [final]' type=kotlin.Long origin=null
+              receiver: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.get' type=io.github.expo.kolibri.Handle origin=null
+            ARG a: GET_VAR 'a: kotlin.Int declared in io.github.expo.kolibri.Handle.get' type=kotlin.Int origin=null
+    FUN name:get visibility:public modality:FINAL returnType:kotlin.Int
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      VALUE_PARAMETER kind:Regular name:a index:1 type:kotlin.Int
+      VALUE_PARAMETER kind:Regular name:b index:2 type:kotlin.Int
+      annotations:
+        NativeMethod
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun get (a: kotlin.Int, b: kotlin.Int): kotlin.Int declared in io.github.expo.kolibri.Handle'
+          CALL 'private final fun get (pointer: kotlin.Long, a: kotlin.Int, b: kotlin.Int): kotlin.Int declared in io.github.expo.kolibri.Handle' type=kotlin.Int origin=null
+            ARG <this>: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.get' type=io.github.expo.kolibri.Handle origin=null
+            ARG pointer: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public [final]' type=kotlin.Long origin=null
+              receiver: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.get' type=io.github.expo.kolibri.Handle origin=null
+            ARG a: GET_VAR 'a: kotlin.Int declared in io.github.expo.kolibri.Handle.get' type=kotlin.Int origin=null
+            ARG b: GET_VAR 'b: kotlin.Int declared in io.github.expo.kolibri.Handle.get' type=kotlin.Int origin=null
+    FUN name:isNumber visibility:public modality:FINAL returnType:kotlin.Boolean
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      annotations:
+        NativeMethod
+        FastNative
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun isNumber (): kotlin.Boolean declared in io.github.expo.kolibri.Handle'
+          CALL 'private final fun isNumber (pointer: kotlin.Long): kotlin.Boolean declared in io.github.expo.kolibri.Handle' type=kotlin.Boolean origin=null
+            ARG <this>: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.isNumber' type=io.github.expo.kolibri.Handle origin=null
+            ARG pointer: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public [final]' type=kotlin.Long origin=null
+              receiver: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.isNumber' type=io.github.expo.kolibri.Handle origin=null
+    FUN name:isString visibility:public modality:FINAL returnType:kotlin.Boolean
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:io.github.expo.kolibri.Handle
+      annotations:
+        NativeMethod
+        Other
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun isString (): kotlin.Boolean declared in io.github.expo.kolibri.Handle'
+          CALL 'private final fun isString (pointer: kotlin.Long): kotlin.Boolean declared in io.github.expo.kolibri.Handle' type=kotlin.Boolean origin=null
+            ARG <this>: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.isString' type=io.github.expo.kolibri.Handle origin=null
+            ARG pointer: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:nativePointer type:kotlin.Long visibility:public [final]' type=kotlin.Long origin=null
+              receiver: GET_VAR '<this>: io.github.expo.kolibri.Handle declared in io.github.expo.kolibri.Handle.isString' type=io.github.expo.kolibri.Handle origin=null
+  FUN name:box visibility:public modality:FINAL returnType:kotlin.String
+    BLOCK_BODY
+      VAR name:cls type:java.lang.Class<io.github.expo.kolibri.Handle> [val]
+        CALL 'public final fun <get-javaObjectType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaObjectType>>): java.lang.Class<T of kotlin.jvm.<get-javaObjectType>> declared in kotlin.jvm' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=GET_PROPERTY
+          TYPE_ARG T: io.github.expo.kolibri.Handle
+          ARG <this>: CLASS_REFERENCE 'CLASS CLASS name:Handle modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.reflect.KClass<io.github.expo.kolibri.Handle>
+      VAR name:long type:java.lang.Class<kotlin.Long>? [val]
+        CALL 'public final fun <get-javaPrimitiveType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaPrimitiveType>>): java.lang.Class<T of kotlin.jvm.<get-javaPrimitiveType>>? declared in kotlin.jvm' type=java.lang.Class<kotlin.Long>? origin=GET_PROPERTY
+          TYPE_ARG T: kotlin.Long
+          ARG <this>: CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB CLASS name:Long modality:FINAL visibility:public superTypes:[kotlin.Number; kotlin.Comparable<kotlin.Long>; java.io.Serializable]' type=kotlin.reflect.KClass<kotlin.Long>
+      VAR name:int type:java.lang.Class<kotlin.Int>? [val]
+        CALL 'public final fun <get-javaPrimitiveType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaPrimitiveType>>): java.lang.Class<T of kotlin.jvm.<get-javaPrimitiveType>>? declared in kotlin.jvm' type=java.lang.Class<kotlin.Int>? origin=GET_PROPERTY
+          TYPE_ARG T: kotlin.Int
+          ARG <this>: CLASS_REFERENCE 'CLASS IR_EXTERNAL_DECLARATION_STUB CLASS name:Int modality:FINAL visibility:public superTypes:[kotlin.Number; kotlin.Comparable<kotlin.Int>; java.io.Serializable]' type=kotlin.reflect.KClass<kotlin.Int>
+      VAR name:fast type:java.lang.Class<dalvik.annotation.optimization.FastNative> [val]
+        CALL 'public final fun <get-javaObjectType> <T> (<this>: kotlin.reflect.KClass<T of kotlin.jvm.<get-javaObjectType>>): java.lang.Class<T of kotlin.jvm.<get-javaObjectType>> declared in kotlin.jvm' type=java.lang.Class<dalvik.annotation.optimization.FastNative> origin=GET_PROPERTY
+          TYPE_ARG T: dalvik.annotation.optimization.FastNative
+          ARG <this>: CLASS_REFERENCE 'CLASS ANNOTATION_CLASS name:FastNative modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<dalvik.annotation.optimization.FastNative>
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+            ARG <this>: CALL 'public open fun isAnnotationPresent (p0: @[FlexibleNullability] java.lang.Class<out @[FlexibleNullability] kotlin.Annotation?>?): kotlin.Boolean declared in java.lang.reflect.Method' type=kotlin.Boolean origin=null
+              ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=java.lang.reflect.Method origin=EXCLEXCL
+                TYPE_ARG T0: @[FlexibleNullability] java.lang.reflect.Method
+                ARG arg0: CALL 'public open fun getDeclaredMethod (p0: @[FlexibleNullability] kotlin.String?, vararg p1: @[FlexibleNullability] java.lang.Class<*>?): @[FlexibleNullability] java.lang.reflect.Method? declared in java.lang.Class' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                  ARG <this>: GET_VAR 'val cls: java.lang.Class<io.github.expo.kolibri.Handle> declared in io.github.expo.kolibri.box' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=null
+                  ARG p0: CONST String type=kotlin.String value="isNumber"
+                  ARG p1: VARARG type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.Class<*>?>? varargElementType=@[FlexibleNullability] java.lang.Class<*>?
+                    GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+              ARG p0: GET_VAR 'val fast: java.lang.Class<dalvik.annotation.optimization.FastNative> declared in io.github.expo.kolibri.box' type=java.lang.Class<dalvik.annotation.optimization.FastNative> origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+            CONST String type=kotlin.String value="Fail: isNumber(Long) is not fast"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+            ARG <this>: CALL 'public open fun isAnnotationPresent (p0: @[FlexibleNullability] java.lang.Class<out @[FlexibleNullability] kotlin.Annotation?>?): kotlin.Boolean declared in java.lang.reflect.Method' type=kotlin.Boolean origin=null
+              ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=java.lang.reflect.Method origin=EXCLEXCL
+                TYPE_ARG T0: @[FlexibleNullability] java.lang.reflect.Method
+                ARG arg0: CALL 'public open fun getDeclaredMethod (p0: @[FlexibleNullability] kotlin.String?, vararg p1: @[FlexibleNullability] java.lang.Class<*>?): @[FlexibleNullability] java.lang.reflect.Method? declared in java.lang.Class' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                  ARG <this>: GET_VAR 'val cls: java.lang.Class<io.github.expo.kolibri.Handle> declared in io.github.expo.kolibri.box' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=null
+                  ARG p0: CONST String type=kotlin.String value="get"
+                  ARG p1: VARARG type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.Class<*>?>? varargElementType=@[FlexibleNullability] java.lang.Class<*>?
+                    GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+                    GET_VAR 'val int: java.lang.Class<kotlin.Int>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Int>? origin=null
+              ARG p0: GET_VAR 'val fast: java.lang.Class<dalvik.annotation.optimization.FastNative> declared in io.github.expo.kolibri.box' type=java.lang.Class<dalvik.annotation.optimization.FastNative> origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+            CONST String type=kotlin.String value="Fail: get(Long, Int) is not fast"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public open fun isAnnotationPresent (p0: @[FlexibleNullability] java.lang.Class<out @[FlexibleNullability] kotlin.Annotation?>?): kotlin.Boolean declared in java.lang.reflect.Method' type=kotlin.Boolean origin=null
+            ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=java.lang.reflect.Method origin=EXCLEXCL
+              TYPE_ARG T0: @[FlexibleNullability] java.lang.reflect.Method
+              ARG arg0: CALL 'public open fun getDeclaredMethod (p0: @[FlexibleNullability] kotlin.String?, vararg p1: @[FlexibleNullability] java.lang.Class<*>?): @[FlexibleNullability] java.lang.reflect.Method? declared in java.lang.Class' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                ARG <this>: GET_VAR 'val cls: java.lang.Class<io.github.expo.kolibri.Handle> declared in io.github.expo.kolibri.box' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=null
+                ARG p0: CONST String type=kotlin.String value="get"
+                ARG p1: VARARG type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.Class<*>?>? varargElementType=@[FlexibleNullability] java.lang.Class<*>?
+                  GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+                  GET_VAR 'val int: java.lang.Class<kotlin.Int>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Int>? origin=null
+                  GET_VAR 'val int: java.lang.Class<kotlin.Int>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Int>? origin=null
+            ARG p0: GET_VAR 'val fast: java.lang.Class<dalvik.annotation.optimization.FastNative> declared in io.github.expo.kolibri.box' type=java.lang.Class<dalvik.annotation.optimization.FastNative> origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+            CONST String type=kotlin.String value="Fail: get(Long, Int, Int) is fast"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun isNotEmpty <T> (<this>: kotlin.Array<out T of kotlin.collections.isNotEmpty>): kotlin.Boolean declared in kotlin.collections' type=kotlin.Boolean origin=null
+            TYPE_ARG T: @[FlexibleNullability] kotlin.Annotation?
+            ARG <this>: TYPE_OP type=@[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?> origin=IMPLICIT_NOTNULL typeOperand=@[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?>
+              CALL 'public open fun getAnnotations (): @[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?>? declared in java.lang.reflect.Method' type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?>? origin=GET_PROPERTY
+                ARG <this>: CALL 'public final fun CHECK_NOT_NULL <T0> (arg0: T0 of kotlin.internal.ir.CHECK_NOT_NULL?): {T0 of kotlin.internal.ir.CHECK_NOT_NULL & Any} declared in kotlin.internal.ir' type=java.lang.reflect.Method origin=EXCLEXCL
+                  TYPE_ARG T0: @[FlexibleNullability] java.lang.reflect.Method
+                  ARG arg0: CALL 'public open fun getDeclaredMethod (p0: @[FlexibleNullability] kotlin.String?, vararg p1: @[FlexibleNullability] java.lang.Class<*>?): @[FlexibleNullability] java.lang.reflect.Method? declared in java.lang.Class' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                    ARG <this>: GET_VAR 'val cls: java.lang.Class<io.github.expo.kolibri.Handle> declared in io.github.expo.kolibri.box' type=java.lang.Class<io.github.expo.kolibri.Handle> origin=null
+                    ARG p0: CONST String type=kotlin.String value="isString"
+                    ARG p1: VARARG type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.Class<*>?>? varargElementType=@[FlexibleNullability] java.lang.Class<*>?
+                      GET_VAR 'val long: java.lang.Class<kotlin.Long>? declared in io.github.expo.kolibri.box' type=java.lang.Class<kotlin.Long>? origin=null
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+            CONST String type=kotlin.String value="Fail: isString(Long) has annotations"
+      RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in io.github.expo.kolibri'
+        CONST String type=kotlin.String value="OK"
