@@ -12,6 +12,9 @@ internal object KolibriNames {
   const val AS_NATIVE_POINTER = "io.github.expo.kolibri.AsNativePointer"
   const val NATIVE_OBJECT = "io.github.expo.kolibri.NativeObject"
 
+  /** ART's annotation for faster JNI transitions. It only has an effect on the method that is native. */
+  const val FAST_NATIVE = "dalvik.annotation.optimization.FastNative"
+
   /** `nativePointerOf(obj): Long`: a handle argument's pointer, `0` for null. */
   const val NATIVE_POINTER_OF = "io.github.expo.kolibri.nativePointerOf"
 
