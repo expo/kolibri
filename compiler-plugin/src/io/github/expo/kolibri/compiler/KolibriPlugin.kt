@@ -17,7 +17,7 @@ import beverc.shape
 import beverc.template
 import io.github.expo.kolibri.compiler.KolibriNames.AS_NATIVE_POINTER
 import io.github.expo.kolibri.compiler.KolibriNames.AS_NATIVE_POINTER_CLASS_ID
-import io.github.expo.kolibri.compiler.KolibriNames.FAST_NATIVE
+import io.github.expo.kolibri.compiler.KolibriNames.COPY_ANNOTATIONS
 import io.github.expo.kolibri.compiler.KolibriNames.NATIVE_METHOD
 import io.github.expo.kolibri.compiler.KolibriNames.NATIVE_POINTER
 import io.github.expo.kolibri.compiler.KolibriNames.NATIVE_POINTER_OF
@@ -28,6 +28,7 @@ import org.jetbrains.kotlin.fir.types.coneType
 import org.jetbrains.kotlin.ir.declarations.IrFunction
 import org.jetbrains.kotlin.ir.declarations.IrParameterKind
 import org.jetbrains.kotlin.ir.util.deepCopyWithSymbols
+import org.jetbrains.kotlin.ir.util.getAnnotationArgumentValue
 import org.jetbrains.kotlin.ir.util.hasAnnotation
 import org.jetbrains.kotlin.ir.util.isAnnotation
 import org.jetbrains.kotlin.name.FqName
@@ -53,7 +54,8 @@ object NativeOverloadKey : GeneratedDeclarationKey()
  *    `return foo(nativePointer, args)`, each `@AsNativePointer` argument passed as `nativePointerOf(arg)`
  *    and fenced with `reachabilityFenceOf(arg)` after the call, so the GC cannot free a peer the native
  *    code is still using.
- *  - IR also copies `@FastNative` from the original to the overload, the method that is native.
+ *  - With `@NativeMethod(copyAnnotations = true)`, IR also copies the original's other annotations to the
+ *    overload, for tools that look for them on the method that is native.
  *
  * The public method's signature is untouched, so consumers in other modules link unchanged. Misuse is
  * reported by `NativePointerCheckers` before IR runs.
@@ -76,7 +78,7 @@ val KolibriPlugin = bevercPlugin {
     replaceBody {
       // No overload means the function is not a class member: the checker has reported it already.
       val nativeOverload = generatedSibling(NativeOverloadKey) ?: return@replaceBody null
-      copyFastNative(from = function, to = nativeOverload)
+      copyAnnotations(from = function, to = nativeOverload)
       val overload = functionRef(nativeOverload)
       val passesHandles = function.parameters.any {
         it.kind == IrParameterKind.Regular && it.hasAnnotation(AS_NATIVE_POINTER_FQ_NAME)
@@ -104,12 +106,13 @@ val KolibriPlugin = bevercPlugin {
   }
 }
 
-/** ART reads `@FastNative` off the native method, and the original is no longer native. */
-private fun copyFastNative(from: IrFunction, to: IrFunction) {
+/** Copies every annotation but `@NativeMethod` itself, if its `copyAnnotations` argument is `true`. */
+private fun copyAnnotations(from: IrFunction, to: IrFunction) {
+  if (from.getAnnotationArgumentValue<Boolean>(NATIVE_METHOD_FQ_NAME, COPY_ANNOTATIONS) != true) return
   to.annotations += from.annotations
-    .filter { it.isAnnotation(FAST_NATIVE_FQ_NAME) }
+    .filterNot { it.isAnnotation(NATIVE_METHOD_FQ_NAME) }
     .map { it.deepCopyWithSymbols(to) }
 }
 
+private val NATIVE_METHOD_FQ_NAME = FqName(NATIVE_METHOD)
 private val AS_NATIVE_POINTER_FQ_NAME = FqName(AS_NATIVE_POINTER)
-private val FAST_NATIVE_FQ_NAME = FqName(FAST_NATIVE)

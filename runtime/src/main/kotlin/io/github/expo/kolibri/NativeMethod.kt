@@ -14,11 +14,13 @@ package io.github.expo.kolibri
  * The enclosing class must expose the pointer via a `nativePointer` field - normally by extending
  * [NativeObject].
  *
- * `@FastNative` (`dalvik.annotation.optimization`) on the annotated method is copied to the generated
- * one, where ART looks for it. Use it only for short methods that neither block nor run arbitrary
+ * @property copyAnnotations Whether to copy the method's other annotations to the generated one. By
+ * default they stay on the public method only, which is no longer native. Set it for annotations that
+ * must be on the native method, like `@FastNative` (`dalvik.annotation.optimization`), which ART
+ * ignores anywhere else. Use `@FastNative` only for short methods that neither block nor run arbitrary
  * code: the garbage collector cannot suspend the thread during the call. `@CriticalNative` is not
  * supported, because it requires a static method.
  */
 @Target(AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.BINARY)
-annotation class NativeMethod
+annotation class NativeMethod(val copyAnnotations: Boolean = false)
