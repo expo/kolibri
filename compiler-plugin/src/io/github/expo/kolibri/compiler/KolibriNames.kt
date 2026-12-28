@@ -10,8 +10,9 @@ import org.jetbrains.kotlin.name.FqName
 internal object KolibriNames {
   const val NATIVE_METHOD = "io.github.expo.kolibri.NativeMethod"
 
-  /** The `@NativeMethod` argument that asks for the method's other annotations on the native overload. */
-  const val COPY_ANNOTATIONS = "copyAnnotations"
+  /** The entries of `NativeAnnotations`, the enum `@NativeMethod` takes, that annotate the native overload. */
+  const val COPY_ANNOTATIONS = "COPY"
+  const val MOVE_ANNOTATIONS = "MOVE"
 
   const val AS_NATIVE_POINTER = "io.github.expo.kolibri.AsNativePointer"
   const val NATIVE_OBJECT = "io.github.expo.kolibri.NativeObject"
