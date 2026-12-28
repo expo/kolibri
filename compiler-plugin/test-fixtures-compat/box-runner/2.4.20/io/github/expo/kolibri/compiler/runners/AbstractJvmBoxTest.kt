@@ -18,9 +18,9 @@ open class AbstractJvmBoxTest : AbstractJvmBlackBoxCodegenTestBase(FirParser.Lig
   override fun configure(builder: TestConfigurationBuilder) = with(builder) {
     super.configure(this)
     defaultDirectives {
-      // IR dump only: it already shows the FIR-generated stubs (after fir2ir) and what the IR
-      // transformer made of them. Frontend output is dumped by AbstractJvmDiagnosticTest.
-      +CodegenTestDirectives.DUMP_IR
+      // A test that wants a dump asks for DUMP_IR only: it already shows the FIR-generated stubs (after
+      // fir2ir) and what the IR transformer made of them. Frontend output is dumped by
+      // AbstractJvmDiagnosticTest.
       +JvmEnvironmentConfigurationDirectives.FULL_JDK
 
       +CodegenTestDirectives.IGNORE_DEXING // Avoids loading R8 from the classpath.

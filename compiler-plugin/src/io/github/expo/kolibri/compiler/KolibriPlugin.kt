@@ -17,6 +17,8 @@ import beverc.shape
 import beverc.template
 import io.github.expo.kolibri.compiler.KolibriNames.AS_NATIVE_POINTER
 import io.github.expo.kolibri.compiler.KolibriNames.AS_NATIVE_POINTER_CLASS_ID
+import io.github.expo.kolibri.compiler.KolibriNames.COPY_ANNOTATIONS
+import io.github.expo.kolibri.compiler.KolibriNames.MOVE_ANNOTATIONS
 import io.github.expo.kolibri.compiler.KolibriNames.NATIVE_METHOD
 import io.github.expo.kolibri.compiler.KolibriNames.NATIVE_POINTER
 import io.github.expo.kolibri.compiler.KolibriNames.NATIVE_POINTER_OF
@@ -24,8 +26,12 @@ import io.github.expo.kolibri.compiler.KolibriNames.REACHABILITY_FENCE_OF
 import org.jetbrains.kotlin.GeneratedDeclarationKey
 import org.jetbrains.kotlin.fir.declarations.hasAnnotation
 import org.jetbrains.kotlin.fir.types.coneType
+import org.jetbrains.kotlin.ir.declarations.IrFunction
 import org.jetbrains.kotlin.ir.declarations.IrParameterKind
+import org.jetbrains.kotlin.ir.expressions.IrGetEnumValue
+import org.jetbrains.kotlin.ir.util.deepCopyWithSymbols
 import org.jetbrains.kotlin.ir.util.hasAnnotation
+import org.jetbrains.kotlin.ir.util.isAnnotation
 import org.jetbrains.kotlin.name.FqName
 
 /**
@@ -49,6 +55,8 @@ object NativeOverloadKey : GeneratedDeclarationKey()
  *    `return foo(nativePointer, args)`, each `@AsNativePointer` argument passed as `nativePointerOf(arg)`
  *    and fenced with `reachabilityFenceOf(arg)` after the call, so the GC cannot free a peer the native
  *    code is still using.
+ *  - IR also copies or moves the original's other annotations to the overload, the method that is native,
+ *    if `@NativeMethod(nativeAnnotations = ...)` asks for it.
  *
  * The public method's signature is untouched, so consumers in other modules link unchanged. Misuse is
  * reported by `NativePointerCheckers` before IR runs.
@@ -70,7 +78,9 @@ val KolibriPlugin = bevercPlugin {
 
     replaceBody {
       // No overload means the function is not a class member: the checker has reported it already.
-      val overload = functionRef(generatedSibling(NativeOverloadKey) ?: return@replaceBody null)
+      val nativeOverload = generatedSibling(NativeOverloadKey) ?: return@replaceBody null
+      annotateOverload(original = function, overload = nativeOverload)
+      val overload = functionRef(nativeOverload)
       val passesHandles = function.parameters.any {
         it.kind == IrParameterKind.Regular && it.hasAnnotation(AS_NATIVE_POINTER_FQ_NAME)
       }
@@ -97,4 +107,18 @@ val KolibriPlugin = bevercPlugin {
   }
 }
 
+/** Applies the `NativeAnnotations` of `@NativeMethod` to every annotation but `@NativeMethod` itself. */
+private fun annotateOverload(original: IrFunction, overload: IrFunction) {
+  val (nativeMethod, others) = original.annotations.partition { it.isAnnotation(NATIVE_METHOD_FQ_NAME) }
+  // The only enum argument of `@NativeMethod`; an omitted one is not in the IR and means `EMPTY`.
+  val mode = nativeMethod.flatMap { it.arguments }.filterIsInstance<IrGetEnumValue>().singleOrNull()
+    ?.symbol?.owner?.name?.asString()
+
+  if (mode == COPY_ANNOTATIONS || mode == MOVE_ANNOTATIONS) {
+    overload.annotations += others.map { it.deepCopyWithSymbols(overload) }
+  }
+  if (mode == MOVE_ANNOTATIONS) original.annotations = nativeMethod
+}
+
+private val NATIVE_METHOD_FQ_NAME = FqName(NATIVE_METHOD)
 private val AS_NATIVE_POINTER_FQ_NAME = FqName(AS_NATIVE_POINTER)
